@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- A resources folder too full to list no longer breaks the page: asking it for a manifest it does not have is answered with nothing (Wings 1.13 answers with a plain error there)
+
 ## 1.0.0
 
 - A page "FiveM" on FiveM and RedM servers: overview with plain warnings, resources, permissions, people, builds and ready made sets.

@@ -25,6 +25,7 @@ part() {
 }
 # The time limits are inside the panel, so that nothing goes on there after this ends.
 part units docker exec "$box" timeout 200 php /tmp/cfxtl-t/tests/units.php
+part gone docker exec "$box" timeout 100 php /tmp/cfxtl-t/tests/gone.php
 part page timeout 60 node tests/here.mjs
 part lua timeout 100 python tests/lua.py "$panel-cache-1"
 part panel docker exec "$box" timeout 1800 php /tmp/cfxtl-t/tests/panel.php

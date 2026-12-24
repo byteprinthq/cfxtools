@@ -147,7 +147,8 @@ final class ServerFiles
         try {
             return $this->files->getContent('/'.trim($path, '/'), $most);
         } catch (DaemonConnectionException $problem) {
-            throw_unless(in_array($problem->getStatusCode(), [400, 404], true), $problem);
+            // Wings 1.13 says 500 for a file that is not there, and this folder cannot be listed to make sure.
+            throw_unless(in_array($problem->getStatusCode(), [400, 404, 500], true), $problem);
 
             return null;
         }
