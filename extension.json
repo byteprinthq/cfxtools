@@ -1,0 +1,20 @@
+{
+  "id": "cfxtools",
+  "name": "Tools for FiveM",
+  "version": "1.0.0",
+  "author": "Zrzur",
+  "license": "PolyForm-Perimeter-1.0.0",
+  "icon": "art/icon.png",
+  "description": "Resources, permissions, people and builds of a FiveM or RedM server, without editing files by hand.",
+  "provider": "ToolsforFiveM\\ToolsforFiveMProvider",
+  "autoload": { "ToolsforFiveM\\": "php/" },
+  "requires": { "panel": "^2.0", "php": "^8.4", "sdk": "^2.0" },
+  "ui": {
+    "entry": "dist/client.js",
+    "mode": "native",
+    "prefix": "cfxtl",
+    "screens": [
+      { "id": "main", "area": "server", "path": "cfxtools", "permission": ["ext.cfxtools.view"], "nav": { "label": "FiveM", "icon": "car-front", "order": 46 }, "when": { "runtime": true } }
+    ]
+  }
+}

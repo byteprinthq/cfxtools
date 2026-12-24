@@ -1,0 +1,482 @@
+/* Your classes start with cfxtl: so they never touch the panel's. The colours are the panel's, so every theme fits. */
+@import 'tailwindcss/theme.css' layer(theme) prefix(cfxtl);
+@import 'tailwindcss/utilities.css' layer(utilities) prefix(cfxtl);
+@import '@pterodactyl/sdk/theme.css';
+@source './**/*.{ts,tsx}';
+
+/* The panel's quiet colour is hard to read on its cards. With a part of the text colour in it, it reaches 4.5 to 1 in dark and in light. */
+.cfxtl-page,
+.cfxtl-form {
+    --cfxtl-quiet: color-mix(in oklab, var(--muted-foreground) 22%, var(--foreground));
+    --cfxtl-bad: color-mix(in oklab, var(--destructive) 20%, var(--foreground));
+}
+.light :is(.cfxtl-page, .cfxtl-form) {
+    --cfxtl-bad: color-mix(in oklab, var(--destructive) 60%, var(--foreground));
+}
+/* The panel writes some headings and buttons in capitals. Arabic and Chinese have none, and small words are easier to read. */
+.cfxtl-page :is(button, h2, h3, h4),
+[role='dialog']:has(.cfxtl-form) :is(button, h2, h3) {
+    letter-spacing: normal;
+    text-transform: none;
+}
+.cfxtl-page,
+.cfxtl-stack,
+.cfxtl-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+}
+.cfxtl-quiet {
+    color: var(--cfxtl-quiet, var(--muted-foreground));
+    font-size: 0.875rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+.cfxtl-wrong {
+    color: var(--cfxtl-bad, var(--destructive));
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+}
+.cfxtl-about {
+    margin-block-end: 0.5rem;
+}
+.cfxtl-clip {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+.cfxtl-legal {
+    padding-block-start: 0.5rem;
+}
+.cfxtl-link {
+    color: var(--foreground);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.cfxtl-code {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--cfxtl-quiet, var(--muted-foreground));
+    overflow-wrap: anywhere;
+    text-align: start;
+}
+.cfxtl-block {
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    white-space: pre-wrap;
+}
+
+.cfxtl-tabs {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border);
+    scrollbar-width: none;
+}
+.cfxtl-tab {
+    position: relative;
+    flex: none;
+    min-height: 2.75rem;
+    color: var(--cfxtl-quiet, var(--muted-foreground));
+    font-size: 0.9375rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 140ms ease-out;
+}
+.cfxtl-tab::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--primary);
+    opacity: 0;
+    transform: scaleX(0.5);
+    transition: opacity 160ms ease-out, transform 160ms ease-out;
+}
+.cfxtl-tab:hover,
+.cfxtl-tab[aria-selected='true'] {
+    color: var(--foreground);
+}
+.cfxtl-tab[aria-selected='true']::after {
+    opacity: 1;
+    transform: none;
+}
+.cfxtl-part,
+.cfxtl-job,
+.cfxtl-note {
+    animation: cfxtl-in 160ms ease-out;
+}
+@keyframes cfxtl-in {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+}
+
+.cfxtl-dot {
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-inline-end: 0.5rem;
+    border-radius: 9999px;
+    background: var(--muted-foreground);
+}
+.cfxtl-dot-good {
+    background: var(--success);
+}
+.cfxtl-dot-bad {
+    background: var(--destructive);
+}
+.cfxtl-dot-warn,
+.cfxtl-dot-busy {
+    background: var(--warning);
+}
+
+/* The panel's own small button is lower than a finger needs. */
+:is(.cfxtl-page, [role='dialog']:has(.cfxtl-close)) button[data-ui='button'] {
+    min-height: 2.5rem;
+}
+.cfxtl-lead {
+    display: flex;
+    align-items: baseline;
+    min-width: 0;
+}
+.cfxtl-lead > .cfxtl-dot {
+    flex: none;
+    align-self: center;
+}
+.cfxtl-lead > strong {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.cfxtl-btn,
+.cfxtl-picks button {
+    min-height: 2.5rem;
+    padding-inline: 0.875rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: none;
+    color: var(--foreground);
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: border-color 140ms ease-out, transform 140ms ease-out, opacity 140ms ease-out;
+}
+.cfxtl-btn:hover:enabled,
+.cfxtl-picks button:hover {
+    border-color: var(--muted-foreground);
+}
+.cfxtl-btn:active:enabled,
+.cfxtl-picks button:active {
+    transform: scale(0.97);
+}
+.cfxtl-btn:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+.cfxtl-picks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.cfxtl-picks button[aria-pressed='true'] {
+    border-color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--primary);
+}
+.cfxtl-icon,
+.cfxtl-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    color: var(--cfxtl-quiet, var(--muted-foreground));
+    cursor: pointer;
+    transition: color 140ms ease-out, transform 140ms ease-out;
+}
+.cfxtl-icon:hover:enabled,
+.cfxtl-close:hover:enabled {
+    color: var(--foreground);
+}
+.cfxtl-icon:active:enabled,
+.cfxtl-close:active:enabled {
+    transform: scale(0.92);
+}
+.cfxtl-icon:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+.cfxtl-icon svg,
+.cfxtl-close svg {
+    width: 1.125rem;
+    height: 1.125rem;
+}
+.cfxtl-close {
+    position: absolute;
+    inset-block-start: 0.75rem;
+    inset-inline-end: 0.75rem;
+}
+[role='dialog']:has(.cfxtl-close) h2 {
+    padding-inline-end: 2rem;
+}
+:is(.cfxtl-btn, .cfxtl-tab, .cfxtl-icon, .cfxtl-close, .cfxtl-link, .cfxtl-picks button, .cfxtl-check input):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 1px;
+}
+
+.cfxtl-status,
+.cfxtl-job,
+.cfxtl-note,
+.cfxtl-problem,
+.cfxtl-empty {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+.cfxtl-status p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 0.75rem;
+}
+.cfxtl-status p .cfxtl-dot {
+    margin-inline-end: -0.25rem;
+}
+.cfxtl-job,
+.cfxtl-note {
+    justify-content: flex-start;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: var(--card);
+}
+.cfxtl-job p {
+    flex: 1 1 14rem;
+    overflow-wrap: anywhere;
+}
+.cfxtl-job[data-status='failed'] {
+    border-color: var(--destructive);
+}
+.cfxtl-note > p {
+    flex: 1 1 14rem;
+}
+.cfxtl-note > .cfxtl-dot {
+    flex: none;
+    margin: 0;
+}
+.cfxtl-waiting {
+    display: flex;
+    justify-content: center;
+    padding-block: 3rem;
+}
+
+.cfxtl-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 1rem;
+}
+.cfxtl-facts > div {
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: var(--card);
+}
+.cfxtl-facts dt {
+    font-size: 0.875rem;
+    color: var(--cfxtl-quiet);
+}
+.cfxtl-facts dd:not(.cfxtl-quiet) {
+    font-size: 1.5rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.cfxtl-rows {
+    display: flex;
+    flex-direction: column;
+}
+.cfxtl-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding-block: 0.75rem;
+    border-bottom: 1px solid var(--border);
+}
+.cfxtl-row:last-child {
+    border-bottom: 0;
+}
+.cfxtl-row-text {
+    display: flex;
+    flex: 1 1 16rem;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.cfxtl-row-text .cfxtl-quiet > span + span {
+    margin-inline-start: 0.75rem;
+}
+.cfxtl-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.75rem;
+}
+.cfxtl-head > .cfxtl-dot {
+    align-self: center;
+    margin-inline-end: -0.25rem;
+}
+.cfxtl-side {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+.cfxtl-actions,
+.cfxtl-order {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.cfxtl-order {
+    gap: 0;
+}
+.cfxtl-switch {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    font-size: 0.875rem;
+}
+.cfxtl-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-block-end: 0.5rem;
+}
+.cfxtl-bar > input {
+    flex: 1 1 14rem;
+    width: auto;
+    min-width: 0;
+}
+
+.cfxtl-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+}
+.cfxtl-field > label {
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+.cfxtl-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    min-height: 2.5rem;
+    cursor: pointer;
+}
+.cfxtl-check input {
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-block-start: 0.125rem;
+    accent-color: var(--primary);
+}
+.cfxtl-check .cfxtl-row-text {
+    flex-basis: 0;
+}
+.cfxtl-file {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    max-width: 100%;
+    padding: 0.65rem 0.85rem;
+    border: 1px dashed var(--border);
+    border-radius: 0.6rem;
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    transition: border-color 140ms ease-out;
+}
+.cfxtl-file:hover {
+    border-color: var(--muted-foreground);
+}
+.cfxtl-file-set {
+    border: 1px solid var(--primary);
+}
+.cfxtl-file:has(:focus-visible) {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+}
+.cfxtl-file:has(:disabled) {
+    opacity: 0.6;
+    cursor: default;
+}
+.cfxtl-file input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: inherit;
+}
+
+.cfxtl-sets {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+    gap: 1rem;
+}
+.cfxtl-sets li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: var(--card);
+}
+.cfxtl-sets h3 {
+    font-weight: 600;
+}
+.cfxtl-set-foot {
+    margin-block-start: auto;
+    padding-block-start: 0.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cfxtl-page *,
+    .cfxtl-form * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* The panel writes a switch label in capitals; here they are sentences. */
+.cfxtl-page [data-ui="label"] {
+    text-transform: none;
+}
+
+/* On a narrow screen the buttons of a card's head go to their own line. */
+.cfxtl-card > [data-part="header"] {
+    flex-wrap: wrap;
+}
+.cfxtl-card > [data-part="header"] > [data-part="actions"] {
+    flex-shrink: 1;
+    flex-wrap: wrap;
+    min-width: 0;
+}

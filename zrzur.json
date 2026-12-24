@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "kinds": [
+    { "id": "version_done", "group": "servers", "for": ["person"], "on": true, "mail": false },
+    { "id": "set_done", "group": "servers", "for": ["person"], "on": true, "mail": false },
+    { "id": "work_failed", "group": "servers", "for": ["person"], "on": true, "mail": false },
+    { "id": "player_banned", "group": "servers", "for": ["event"], "on": false, "mail": false }
+  ]
+}

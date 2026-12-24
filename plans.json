@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "games": ["fivem"],
+  "closing": "stays",
+  "limits": {
+    "address": { "type": "switch", "default": true },
+    "mb": { "type": "number", "min": 1, "max": 200, "default": 100, "unit": "MB" },
+    "versions": { "type": "switch", "default": true }
+  }
+}
