@@ -32,13 +32,21 @@ final class Artifacts
         }
         try {
             $raw = Http::withHeaders(['User-Agent' => 'Byteprint-CfxTools/1.0'])->timeout(6)->connectTimeout(3)->get(self::LIST)->throw()->json();
+            $found = self::read((array) $raw);
         } catch (Throwable) {
-            return null;
+            $found = ['channels' => []];
         }
-        $found = self::read((array) $raw);
-        $found['channels'] === [] || Cache::put('cfxtools:official', $found, 3600);
+        if ($found['channels'] === []) {
+            // Not reached, or in a form nobody knows: the last list that was good, asked again in five minutes.
+            $found = Cache::get('cfxtools:official:good');
+            $found === null || Cache::put('cfxtools:official', $found, 300);
 
-        return $found['channels'] === [] ? null : $found;
+            return $found;
+        }
+        Cache::put('cfxtools:official', $found, 3600);
+        Cache::put('cfxtools:official:good', $found, 90 * 86400);
+
+        return $found;
     }
 
     /** @param array<mixed> $raw */

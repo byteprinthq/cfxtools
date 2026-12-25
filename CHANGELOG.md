@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2
+
+- Each tab is a step the browser's back button takes back, and a link to a tab works while the page is open. Old links stay.
+- With Roost 2.4 the tabs stand in one row with the other pages of the game.
+- When the list of versions cannot be reached, the last good one is shown.
+
 ## 1.0.1
 
 - A resources folder too full to list no longer breaks the page: asking it for a manifest it does not have is answered with nothing (Wings 1.13 answers with a plain error there)

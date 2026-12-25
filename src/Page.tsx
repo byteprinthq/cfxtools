@@ -1,5 +1,6 @@
 import { PageHeading, ServerContentBlock, Spinner, useServerPermission } from '@pterodactyl/sdk';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
+import { useAddress } from './address';
 import { JobLine } from './Job';
 import { Overview } from './Overview';
 import { People } from './People';
@@ -9,8 +10,6 @@ import { Sets } from './Sets';
 import { Versions } from './Versions';
 import { useWords } from './words';
 
-const asked = () => new URLSearchParams(location.hash.slice(1)).get('part') ?? '';
-
 export default function Page() {
     const { t, silent, dir } = useWords();
     const files = useServerPermission('file.read');
@@ -19,16 +18,12 @@ export default function Page() {
     const people = useServerPermission('ext.cfxtools.people');
     const both = files && reads;
     const open = both ? ['overview', 'resources', permissions && 'permissions', people && 'people', 'versions', 'sets'].filter((one) => typeof one === 'string') : [];
-    const [chosen, setChosen] = useState(asked);
+    const [chosen, go] = useAddress();
     const part = open.includes(chosen) ? chosen : 'overview';
     useEffect(() => {
         document.getElementById(`cfxtl-tab-${part}`)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     }, [part, silent]);
     if (silent) return <div className='cfxtl-waiting'><Spinner /></div>;
-    const go = (to: string) => {
-        setChosen(to);
-        history.replaceState(history.state, '', `#part=${to}`);
-    };
     return (
         <ServerContentBlock title={t('title')}>
             <div className='cfxtl-page' dir={dir}>
@@ -37,7 +32,7 @@ export default function Page() {
                     <p className='cfxtl-note'>{t('errors.files')}</p>
                 ) : (
                     <>
-                        <div role='tablist' aria-label={t('title')} className='cfxtl-tabs'>
+                        <div role='tablist' data-game-parts='1' aria-label={t('title')} className='cfxtl-tabs'>
                             {open.map((one, n) => (
                                 <button
                                     key={one}
@@ -54,7 +49,7 @@ export default function Page() {
                                         const step = event.key === 'ArrowRight' ? right : event.key === 'ArrowLeft' ? -right : 0;
                                         if (!step) return;
                                         const next = open[(n + step + open.length) % open.length]!;
-                                        go(next);
+                                        go(next, true);
                                         document.getElementById(`cfxtl-tab-${next}`)?.focus();
                                     }}
                                 >
