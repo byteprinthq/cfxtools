@@ -120,7 +120,7 @@ foreach ([['FIVEM_LICENSE', ''], ['MAX_PLAYERS', '48'], ['TXADMIN_ENABLE', '0'],
     EggVariable::query()->forceCreate(['egg_id' => $egg->id, 'name' => $name, 'description' => '', 'env_variable' => $name, 'default_value' => $value, 'user_viewable' => true, 'user_editable' => true, 'rules' => 'nullable|string']);
 }
 $port = 47931;
-$place = Allocation::query()->where('port', $port)->first() ?? Allocation::query()->forceCreate(['node_id' => Server::query()->whereNull('status')->value('node_id') ?? Node::query()->value('id'), 'ip' => '127.0.0.1', 'ip_alias' => 'cfxtl-test', 'port' => $port]);
+$place = Allocation::query()->where('port', $port)->where('ip', getenv('GAME_IP') ?: '127.0.0.1')->first() ?? Allocation::query()->forceCreate(['node_id' => Server::query()->whereNull('status')->value('node_id') ?? Node::query()->value('id'), 'ip' => getenv('GAME_IP') ?: '127.0.0.1', 'ip_alias' => 'cfxtl-test', 'port' => $port]);
 $server = app(CreatesServers::class)->create(['name' => NAME, 'description' => '', 'owner_id' => $full->id, 'egg_id' => $egg->id, 'image' => '~byteprint-cfxtools-test:1', 'startup' => $egg->startup,
     'environment' => ['FIVEM_LICENSE' => '', 'MAX_PLAYERS' => '48', 'TXADMIN_ENABLE' => '0', 'FIVEM_VERSION' => 'recommended'],
     'memory' => 256, 'swap' => 0, 'disk' => 1000, 'io' => 500, 'cpu' => 100, 'database_limit' => 0, 'allocation_limit' => 1, 'backup_limit' => 0, 'allocation_id' => $place->id]);

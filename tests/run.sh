@@ -28,6 +28,12 @@ part units docker exec "$box" timeout 200 php /tmp/cfxtl-t/tests/units.php
 part gone docker exec "$box" timeout 100 php /tmp/cfxtl-t/tests/gone.php
 part page timeout 60 node tests/here.mjs
 part lua timeout 100 python tests/lua.py "$panel-cache-1"
-part panel docker exec "$box" timeout 1800 php /tmp/cfxtl-t/tests/panel.php
+# Where the panel reaches a game server of its node. On Docker Desktop by name. Where that name does not exist, the game is published on the
+# address of the game network, which containers reach and the outside does not.
+game=127.0.0.1; reach=${REACH:-host.docker.internal}
+if ! docker exec "$box" getent hosts "$reach" >/dev/null 2>&1; then
+    game=$(docker network inspect pterodactyl_nw -f '{{(index .IPAM.Config 0).Gateway}}' 2>/dev/null); reach=$game
+fi
+part panel docker exec -e REACH="$reach" -e GAME_IP="$game" "$box" timeout 1800 php /tmp/cfxtl-t/tests/panel.php
 [ $fail -eq 0 ] || docker exec "$box" timeout 200 php /tmp/cfxtl-t/tests/panel.php clean >/dev/null 2>&1
 exit $fail

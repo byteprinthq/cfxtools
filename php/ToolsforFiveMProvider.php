@@ -31,9 +31,12 @@ final class ToolsforFiveMProvider extends ExtensionProvider
             Setting::make('mb', 'mb', 100, ['integer', 'between:1,200'])->field('number')->label($say('mb'))->help($say('mb_help')),
             Setting::make('reach', 'reach', '', ['nullable', 'string', 'max:190', 'regex:/^[A-Za-z0-9.\-:\[\]]*$/'])->label($say('reach'))->help($say('reach_help')),
         ]));
-        $this->registerApiRoutes();
+        // Only for our own addresses: routes nobody asks for make every page of the panel slower.
+        if (OwnRoutes::needed($this->id())) {
+            $this->registerApiRoutes();
+        }
         // The menu of every server asks this: it goes along with the panel's own answer.
         Along::with($this->id(), fn (User $user, Server $server): array => ['fits' => $user->can('ext.cfxtools.view', $server) && Place::fits($server)]);
-        $this->registerSchedule(fn (Schedule $schedule) => $schedule->call(Installer::tidy(...))->name('cfxtools:tidy')->hourly());
+        $this->registerSchedule(fn (Schedule $schedule) => $schedule->call(Installer::tidy(...))->name('cfxtools:tidy')->hourlyAt(crc32($this->id()) % 60)->when(Installer::left(...)));
     }
 }

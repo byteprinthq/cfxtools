@@ -207,6 +207,15 @@ ToolsforFiveM\Installer::tidy();
 clearstatcache();
 $is('old work folder goes, a fresh one stays', [false, true], [is_dir($old), is_dir($new)]);
 rmdir($new);
+// The job asks first: with no work folder it does not run.
+$schedule = new Illuminate\Console\Scheduling\Schedule();
+app(Pterodactyl\Services\Extensions\ExtensionConsoleRegistry::class)->schedule($schedule);
+$job = collect($schedule->events())->first(fn ($event): bool => $event->description === 'cfxtools:tidy');
+$is('no work folder, no job', false, $job->filtersPass(app()));
+mkdir($new);
+$is('a work folder, the job runs', true, $job->filtersPass(app()));
+rmdir($new);
+$is('not at the full hour with all the others', false, str_starts_with($job->expression, '0 '));
 Illuminate\Support\Facades\File::deleteDirectory($tmp);
 
 // A start line goes back to where it was.

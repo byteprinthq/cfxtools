@@ -3,6 +3,7 @@ import { X } from 'lucide-react';
 import { useId, type ReactNode } from 'react';
 import { problem, type Tone } from './api';
 import { useWords } from './words';
+import { mark } from './mark';
 
 export function Pending({ error, again }: { error: unknown; again: () => void }) {
     const { t } = useWords();
@@ -47,7 +48,7 @@ export function Box({ open, title, go, danger, pending, disabled, error, onClose
     const { t, dir } = useWords();
     return (
         <Dialog hideCloseIcon open={open} title={title} preventExternalClose={pending} onClose={() => !pending && onClose()}>
-            <div className='cfxtl-form' dir={dir}>
+            <div ref={mark} className='cfxtl-form' dir={dir}>
                 {children}
                 <Wrong error={error} />
             </div>

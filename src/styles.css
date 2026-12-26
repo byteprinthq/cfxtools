@@ -15,7 +15,7 @@
 }
 /* The panel writes some headings and buttons in capitals. Arabic and Chinese have none, and small words are easier to read. */
 .cfxtl-page :is(button, h2, h3, h4),
-[role='dialog']:has(.cfxtl-form) :is(button, h2, h3) {
+[role='dialog'][data-cfxtools] :is(button, h2, h3) {
     letter-spacing: normal;
     text-transform: none;
 }
@@ -138,7 +138,7 @@
 }
 
 /* The panel's own small button is lower than a finger needs. */
-:is(.cfxtl-page, [role='dialog']:has(.cfxtl-close)) button[data-ui='button'] {
+:is(.cfxtl-page, [role='dialog'][data-cfxtools]) button[data-ui='button'] {
     min-height: 2.5rem;
 }
 .cfxtl-lead {
@@ -221,7 +221,7 @@
     inset-block-start: 0.75rem;
     inset-inline-end: 0.75rem;
 }
-[role='dialog']:has(.cfxtl-close) h2 {
+[role='dialog'][data-cfxtools] h2 {
     padding-inline-end: 2rem;
 }
 :is(.cfxtl-btn, .cfxtl-tab, .cfxtl-icon, .cfxtl-close, .cfxtl-link, .cfxtl-picks button, .cfxtl-check input):focus-visible {

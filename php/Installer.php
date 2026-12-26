@@ -65,6 +65,12 @@ final class Installer
         }
     }
 
+    /** One small question before the hour: is a work folder there at all? */
+    public static function left(): bool
+    {
+        return File::glob(storage_path('app/cfxtools-*')) !== [];
+    }
+
     /** Work folders on the panel's disk that a stopped job left behind. */
     public static function tidy(): void
     {
